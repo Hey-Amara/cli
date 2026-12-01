@@ -61,13 +61,13 @@ SERVICE_DBS: dict[str, str] = {
     "profile": "profile_staging",
 }
 
-# Production databases. Today the ATS-family services share one DB (heyamara_prod),
-# ai-backend has its own, and memory-service has its own. Extend as production is
-# migrated to per-service DBs.
+# Production databases. ats-backend, ats-frontend and ae-backend share heyamara_prod;
+# profile-service, ai-backend and memory-service each have their own. Keep these in
+# step with each service's DATABASE_URL.
 PRODUCTION_SERVICE_DBS: dict[str, str] = {
-    "ats":     "heyamara_prod",        # ats-backend, ats-frontend, ae-backend, profile-service all live here today
+    "ats":     "heyamara_prod",        # ats-backend, ats-frontend, ae-backend
     "ae":      "heyamara_prod",        # (alias — same DB as ats while prod isn't split)
-    "profile": "heyamara_prod",        # (alias)
+    "profile": "profile_production",
     "ai":      "ai_production",
     "memory":  "memory_service_prod",
 }
